@@ -49,6 +49,18 @@ build it locally from the free OpenSky Network aircraft database.
 Both the source CSV and the generated `aircraft.db` are gitignored. The small
 `fleet_sizes.json` (rarity tiers) is committed and needs no setup.
 
+### Get dump1090
+
+dump1090-fa is the radio decoder. It is an external dependency and is **not**
+vendored in this repo — install it from upstream:
+
+- **Mac:** `brew install dump1090-fa librtlsdr`
+- **Raspberry Pi:** installed automatically by `setup_pi.sh` (via `apt`).
+- **From source:** <https://github.com/flightaware/dump1090>
+
+The app only needs dump1090's SBS text feed on TCP port 30003; it does not use
+the JSON or web interfaces.
+
 ### Run on Mac (development)
 
 ```sh

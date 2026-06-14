@@ -13,3 +13,7 @@ wheels/
 aircraft-database-complete-*.csv
 aircraft.db
 collection.db
+
+# dump1090 is an external dependency, not vendored — see README
+dump1090stuff/
+*.DS_Store
