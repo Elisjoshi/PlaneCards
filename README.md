@@ -27,13 +27,27 @@ pipeline, modules, and data model.
 
 ## Setup
 
-### Build the aircraft database (one time)
+### Get the aircraft database (one time)
 
-Both platforms need `aircraft.db`, built from the OpenSky CSV:
+The aircraft registry is too large to commit, so it is not in this repo. You
+build it locally from the free OpenSky Network aircraft database.
 
-```sh
-python3 tools/build_aircraft_db.py
-```
+1. Download the aircraft database CSV from OpenSky:
+   <https://opensky-network.org/datasets/metadata/> — grab the latest
+   `aircraft-database-complete-YYYY-MM.csv` (~100 MB). A free account is
+   required to download.
+2. Place it in the repo root. The build script expects the filename
+   `aircraft-database-complete-2025-08.csv`; if you download a newer month,
+   either rename it to match or update `CSV_PATH` in
+   `tools/build_aircraft_db.py`.
+3. Build the SQLite database (writes `aircraft.db`, ~94 MB):
+
+   ```sh
+   python3 tools/build_aircraft_db.py
+   ```
+
+Both the source CSV and the generated `aircraft.db` are gitignored. The small
+`fleet_sizes.json` (rarity tiers) is committed and needs no setup.
 
 ### Run on Mac (development)
 

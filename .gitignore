@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Large data files (not committed — see README for how to obtain)
+aircraft-database-complete-*.csv
+aircraft.db
+collection.db
